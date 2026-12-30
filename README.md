@@ -1,6 +1,8 @@
 # 🏨 Hotel Booking and Management System
 
-A full-stack hotel booking and management platform built using **React, Spring Boot Microservices, Node.js, Express.js, and PostgreSQL**. The system provides secure authentication, hotel and room management, customer bookings, and administrative booking controls.
+A full-stack hotel booking and management platform built using **React, Spring Boot Microservices, Node.js, Express.js, and PostgreSQL**.
+
+The application provides secure authentication, hotel and room management, customer bookings, and administrative booking controls through a microservices-based architecture.
 
 ## 🚀 Features
 
@@ -48,31 +50,34 @@ A full-stack hotel booking and management platform built using **React, Spring B
 
 ## 🏗️ System Architecture
 
-The application follows a microservices architecture with a React frontend communicating through a centralized Node.js API Gateway.
+The application follows a microservices architecture. The React frontend communicates with backend services through a centralized Node.js API Gateway.
 
 ```text
-                    React Frontend
-                     (Port 5173)
-                          |
-                          v
+                  React Frontend
+                    (Port 5173)
+                         |
+                         v
                    API Gateway
                     (Port 8080)
-                          |
-          +---------------+---------------+
-          |               |               |
-          v               v               v
-     AuthService     HotelService     RoomService
-      (8081)           (8082)           (8083)
-          |               |               |
-          +---------------+---------------+
-                          |
-                          v
-                    BookingService
-                       (8084)
-                          |
-                          v
-                      PostgreSQL
+                         |
+         +---------------+---------------+
+         |               |               |
+         v               v               v
+    AuthService     HotelService     RoomService
+      (8081)          (8082)           (8083)
+                                         ^
+                                         |
+                                   BookingService
+                                      (8084)
+                                         |
+                                         v
+                                    RoomService
+                                         |
+                                         v
+                                     PostgreSQL
 ```
+
+Each backend microservice connects to the PostgreSQL database.
 
 ## 📁 Project Structure
 
@@ -96,13 +101,12 @@ Hotel_Booking_Management_System/
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── components/
 │   │   ├── context/
 │   │   ├── pages/
 │   │   ├── routes/
 │   │   └── services/
 │   ├── package.json
-│   └── .env.example
+│   └── vite.config.js
 │
 ├── .gitignore
 └── README.md
@@ -110,36 +114,39 @@ Hotel_Booking_Management_System/
 
 ## ⚙️ Prerequisites
 
-Install the following:
+Install the following software:
 
 - Java 21
 - Node.js and npm
 - PostgreSQL
 - Git
-- Maven (the backend projects include Maven wrappers)
+
+The backend projects include Maven wrappers, so a separate Maven installation is not required.
 
 ## 🔧 Setup and Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/OWNER/REPOSITORY.git
 cd Hotel_Booking_Management_System
 ```
 
+Replace `OWNER/REPOSITORY` with the actual GitHub repository path.
+
 ### 2. Configure PostgreSQL
 
-Create a PostgreSQL database:
+Create the database:
 
 ```sql
 CREATE DATABASE hotel_booking_db;
 ```
 
-Configure your database username and password using environment variables.
+Configure your PostgreSQL username and password using environment variables.
 
 ### 3. Configure backend environment variables
 
-Set the following environment variables on your system:
+Set these environment variables on your system:
 
 ```text
 DB_PASSWORD=your_postgresql_password
@@ -148,35 +155,39 @@ JWT_SECRET=your_secure_jwt_secret
 
 Use the same JWT secret across all four backend services.
 
+Never commit actual passwords or secrets to GitHub.
+
 ### 4. Start the backend microservices
 
-Start each service in a separate terminal.
+Open a separate terminal for each service.
 
 **AuthService**
-```bash
-cd backend/auth-service
-./mvnw spring-boot:run
+
+```powershell
+cd backend\auth-service
+.\mvnw.cmd spring-boot:run
 ```
 
 **HotelService**
-```bash
-cd backend/hotel-service
-./mvnw spring-boot:run
+
+```powershell
+cd backend\hotel-service
+.\mvnw.cmd spring-boot:run
 ```
 
 **RoomService**
-```bash
-cd backend/room-service
-./mvnw spring-boot:run
+
+```powershell
+cd backend\room-service
+.\mvnw.cmd spring-boot:run
 ```
 
 **BookingService**
-```bash
-cd backend/booking-service
-./mvnw spring-boot:run
-```
 
-On Windows PowerShell, use `.\mvnw.cmd spring-boot:run` instead.
+```powershell
+cd backend\booking-service
+.\mvnw.cmd spring-boot:run
+```
 
 ### 5. Start the API Gateway
 
@@ -190,9 +201,9 @@ ROOM_SERVICE_URL=http://localhost:8083
 BOOKING_SERVICE_URL=http://localhost:8084
 ```
 
-Install dependencies and start:
+Install dependencies:
 
-```bash
+```powershell
 cd api-gateway
 npm install
 npm run dev
@@ -200,21 +211,21 @@ npm run dev
 
 ### 6. Start the React frontend
 
-Create `frontend/.env`:
+Create a `frontend/.env` file:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Install dependencies and start:
+Install dependencies and start the application:
 
-```bash
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Open:
+Open the application in your browser:
 
 ```text
 http://localhost:5173
@@ -265,15 +276,6 @@ The application has been manually tested for:
 - Docker-based deployment.
 - Cloud deployment and CI/CD integration.
 
-## 👩‍💻 Author
-
-**Pakkela Kiranmai**
-
-AI & Data Science Graduate
-
-- GitHub: [Pakkela-Kiranmai](https://github.com/Pakkela-Kiranmai)
-- LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/pakkela-kiranmai-76066328a/)
-
 ---
 
-*Developed as a full-stack microservices-based Hotel Booking and Management System.*
+**Hotel Booking and Management System** — A full-stack application demonstrating microservices architecture, REST API development, frontend integration, and database management.
